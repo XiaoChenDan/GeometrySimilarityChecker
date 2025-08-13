@@ -2,7 +2,39 @@
 
 ## 项目概述
 
-GeometrySimilarityChecker 是一个功能完备的3D几何变换分析系统，提供了从相似变换到一般仿射变换的完整解决方案。该项目使用C# 12.0和.NET 8开发，具有高精度、高性能和易用性的特点。
+GeometrySimilarityChecker 是一个功能完备的3D几何变换分析系统，提供了从相似变换到一般仿射变换的完整解决方案。该项目采用现代化的解决方案架构，核心库基于 .NET Standard 2.0，具有高精度、高性能和易用性的特点。
+
+## 🏗️ 项目结构
+
+```
+GeometrySimilarityChecker/
+├── src/
+│   ├── GeometrySimilarityChecker/           # 核心算法库 (.NET Standard 2.0)
+│   │   ├── Models/                          # 数据模型
+│   │   │   ├── Vector3.cs                   # 3D向量
+│   │   │   ├── Matrix3x3.cs                 # 3x3矩阵
+│   │   │   ├── Matrix4x4.cs                 # 4x4齐次变换矩阵
+│   │   │   ├── PointCloud.cs                # 点云数据结构
+│   │   │   ├── SimilarityTransformResult.cs # 相似变换结果
+│   │   │   └── AffineTransformResult.cs     # 仿射变换结果 ⭐
+│   │   └── Utility/                         # 核心算法
+│   │       ├── GeometrySimilarity.cs        # 相似变换求解器
+│   │       ├── GeometryAffinity.cs          # 仿射变换求解器 ⭐
+│   │       └── Core.cs                      # 核心工具函数
+│   └── GeometrySimilarityCheckerTest/       # 测试和示例项目 (.NET 8)
+│       ├── Examples/                        # 使用示例
+│       │   ├── Matrix4x4Examples.cs         # Matrix4x4示例
+│       │   └── AffineTransformExamples.cs   # 仿射变换示例 ⭐
+│       ├── Tests/                           # 测试套件
+│       │   ├── SimilarityTransformTest.cs   # 相似变换测试
+│       │   ├── TransformComparisonTest.cs   # 对比测试 ⭐
+│       │   └── BaseTest.cs                  # 测试基础工具
+│       └── Program.cs                       # 主程序入口
+├── Documentation_Index.md                   # 文档索引
+├── README.md                               # 项目说明
+├── SimilarityTransform_Documentation.md    # 相似变换技术文档
+└── AffineTransform_Documentation.md        # 仿射变换技术文档
+```
 
 ## 🚀 核心功能
 
@@ -43,6 +75,11 @@ GeometrySimilarityChecker 是一个功能完备的3D几何变换分析系统，�
 
 ## 🔧 技术特性
 
+### 跨平台兼容性
+- **核心库**: .NET Standard 2.0 (兼容 .NET Framework 4.6.1+, .NET Core 2.0+, .NET 5+)
+- **测试项目**: .NET 8 (最新特性支持)
+- **C# 版本**: C# 12.0
+
 ### 算法亮点
 1. **鲁棒的数值计算**
    - 自适应误差容忍度
@@ -59,29 +96,13 @@ GeometrySimilarityChecker 是一个功能完备的3D几何变换分析系统，�
    - 内存高效的算法设计
    - 并行化友好的架构
 
-### 架构设计
-```
-GeometrySimilarityChecker/
-├── Models/                     # 数据模型
-│   ├── Vector3.cs             # 3D向量
-│   ├── Matrix3x3.cs           # 3x3矩阵
-│   ├── Matrix4x4.cs           # 4x4齐次变换矩阵
-│   ├── PointCloud.cs          # 点云数据结构
-│   ├── SimilarityTransformResult.cs  # 相似变换结果
-│   └── AffineTransformResult.cs      # 仿射变换结果 ⭐
-├── Utility/                   # 核心算法
-│   ├── GeometrySimilarity.cs  # 相似变换求解器
-│   ├── GeometryAffinity.cs    # 仿射变换求解器 ⭐
-│   └── Core.cs               # 核心工具函数
-├── Examples/                  # 使用示例
-│   ├── Matrix4x4Examples.cs  # Matrix4x4示例
-│   └── AffineTransformExamples.cs   # 仿射变换示例 ⭐
-└── Tests/                     # 测试套件
-    ├── SimilarityTransformTest.cs    # 相似变换测试
-    └── TransformComparisonTest.cs    # 对比测试 ⭐
-```
-
 ## 📖 使用示例
+
+### 引用核心库
+```csharp
+using GeometrySimilarityChecker.Models;
+using GeometrySimilarityChecker.Utility;
+```
 
 ### 相似变换
 ```csharp
@@ -175,6 +196,23 @@ if (result.IsValid)
 - **算法优化**: 减少不必要的矩阵运算
 - **并行友好**: 支持并行处理的设计
 
+## 🚀 快速开始
+
+### 运行测试项目
+```bash
+cd src/GeometrySimilarityCheckerTest
+dotnet run
+```
+
+### 集成到项目
+1. 引用核心库项目 `src/GeometrySimilarityChecker`
+2. 添加必要的 using 语句
+3. 调用相应的算法接口
+
+### 查看示例
+- 运行 `src/GeometrySimilarityCheckerTest/Examples/` 下的示例代码
+- 参考 `src/GeometrySimilarityCheckerTest/Tests/` 下的测试用例
+
 ## 🚀 扩展能力
 
 该框架具有良好的扩展性，可以轻松添加：
@@ -199,12 +237,12 @@ if (result.IsValid)
 - **API文档**: 完整的代码注释和示例
 - **相似变换技术文档**: [SimilarityTransform_Documentation.md](SimilarityTransform_Documentation.md)
 - **仿射变换使用指南**: [AffineTransform_Documentation.md](AffineTransform_Documentation.md)
-- **测试示例**: 丰富的测试用例和性能基准
-- **技术博客**: 算法原理和实现细节
+- **文档索引**: [Documentation_Index.md](Documentation_Index.md)
+- **测试示例**: 丰富的测试用例和性能基准 (`src/GeometrySimilarityCheckerTest/`)
 
 ## 🎉 总结
 
-GeometrySimilarityChecker 通过新增的仿射变换功能，已经成为一个功能完备的几何变换分析系统。无论是简单的相似变换还是复杂的仿射变换，都能提供高精度、高性能的解决方案。该系统特别适合于计算机视觉、机器人学、工程测量等需要精确几何变换分析的领域。
+GeometrySimilarityChecker 通过新增的仿射变换功能，已经成为一个功能完备的几何变换分析系统。采用现代化的项目结构，核心库基于 .NET Standard 2.0 确保了广泛的兼容性，而测试项目基于 .NET 8 提供了最新的开发体验。无论是简单的相似变换还是复杂的仿射变换，都能提供高精度、高性能的解决方案。
 
 ---
 
@@ -212,9 +250,11 @@ GeometrySimilarityChecker 通过新增的仿射变换功能，已经成为一个
 
 - **v1.0**: 基础相似变换功能
 - **v2.0**: Matrix4x4完整支持  
-- **v3.0**: 仿射变换求解器 ⭐ **当前版本**
+- **v3.0**: 仿射变换求解器 ⭐ 
+- **v4.0**: 项目重构，分离核心库和测试项目 ⭐ **当前版本**
 
 ## 贡献者
 - 核心算法设计与实现
 - 性能优化与测试
 - 文档编写与维护
+- 项目架构重构

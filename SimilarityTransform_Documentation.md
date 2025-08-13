@@ -2,7 +2,31 @@
 
 ## 概述
 
-GeometrySimilarity 是一个高性能的3D相似变换求解器，专门用于检测和计算保持形状和角度不变的几何变换。相似变换是计算机视觉、机器人学和工程测量中的基础工具，广泛应用于点云配准、目标跟踪、坐标系标定等领域。
+GeometrySimilarity 是一个高性能的3D相似变换求解器，专门用于检测和计算保持形状和角度不变的几何变换。该求解器位于 `src/GeometrySimilarityChecker/Utility/GeometrySimilarity.cs`，是基于 .NET Standard 2.0 开发的核心算法库的重要组成部分。
+
+相似变换是计算机视觉、机器人学和工程测量中的基础工具，广泛应用于点云配准、目标跟踪、坐标系标定等领域。
+
+## 项目结构中的位置
+
+```
+src/GeometrySimilarityChecker/              # 核心算法库 (.NET Standard 2.0)
+├── Models/
+│   ├── Vector3.cs                          # 3D向量运算
+│   ├── Matrix3x3.cs                        # 3×3矩阵操作
+│   ├── Matrix4x4.cs                        # 4×4齐次变换矩阵
+│   └── SimilarityTransformResult.cs        # 相似变换结果 ⭐
+└── Utility/
+    ├── GeometrySimilarity.cs               # 相似变换求解器 ⭐ 主要算法
+    └── Core.cs                             # 核心工具函数
+
+src/GeometrySimilarityCheckerTest/          # 测试和示例项目 (.NET 8)
+├── Examples/
+│   └── Matrix4x4Examples.cs               # Matrix4x4使用示例
+└── Tests/
+    ├── SimilarityTransformTest.cs          # 相似变换功能测试 ⭐
+    ├── TransformComparisonTest.cs          # 与仿射变换对比测试
+    └── BaseTest.cs                         # 测试基础工具
+```
 
 ## 相似变换理论基础
 
@@ -74,6 +98,8 @@ GeometrySimilarity采用改进的Kabsch算法，结合Horn四元数方法：
 ```
 
 ### 核心数据结构
+
+位于 `src/GeometrySimilarityChecker/Models/SimilarityTransformResult.cs`:
 
 ```csharp
 public class SimilarityTransformResult
@@ -336,7 +362,13 @@ if (Core.IsDegenerate(centeredSource) || Core.IsDegenerate(centeredTarget))
 ## 应用示例
 
 ### 基本用法
+
+位于 `src/GeometrySimilarityCheckerTest/Tests/SimilarityTransformTest.cs`:
+
 ```csharp
+using GeometrySimilarityChecker.Models;
+using GeometrySimilarityChecker.Utility;
+
 // 创建源点集和目标点集
 var sourcePoints = new List<Vector3>
 {
@@ -433,6 +465,26 @@ if (!result.IsSimilar)
 - **限制**: 只能处理相似变换，不支持剪切
 - **优势**: 更高的精度和稳定性，更快的速度
 
+## 测试和验证
+
+### 运行测试套件
+
+```bash
+# 进入测试项目目录
+cd src/GeometrySimilarityCheckerTest
+
+# 运行所有测试
+dotnet run
+
+# 或者选择特定测试
+dotnet run
+# 然后选择 "1. 相似变换测试套件"
+```
+
+### 性能基准测试
+
+位于 `src/GeometrySimilarityCheckerTest/Tests/TransformComparisonTest.cs` 的性能对比部分。
+
 ## 扩展和定制
 
 ### 可配置参数
@@ -473,6 +525,28 @@ public interface ISimilarityTransformSolver
 2. **视觉检查**: 对于关键应用进行可视化验证
 3. **误差分析**: 分析误差分布识别潜在问题
 
+## 集成指南
+
+### 在自己的项目中使用
+
+1. **添加项目引用**:
+   ```xml
+   <ProjectReference Include="path/to/src/GeometrySimilarityChecker/GeometrySimilarityChecker.csproj" />
+   ```
+
+2. **添加命名空间引用**:
+   ```csharp
+   using GeometrySimilarityChecker.Models;
+   using GeometrySimilarityChecker.Utility;
+   ```
+
+3. **确保兼容性**: 核心库基于 .NET Standard 2.0，兼容:
+   - .NET Framework 4.6.1+
+   - .NET Core 2.0+
+   - .NET 5+
+   - .NET 6+
+   - .NET 8+
+
 ## 总结
 
 GeometrySimilarity提供了一个高效、鲁棒的3D相似变换求解方案，通过以下特性确保了优秀的性能：
@@ -496,5 +570,6 @@ GeometrySimilarity提供了一个高效、鲁棒的3D相似变换求解方案，
 - 简洁易用的API
 - 丰富的诊断信息
 - 完整的错误处理
+- 跨平台兼容性
 
-该实现特别适合于要求高精度、高可靠性的工程应用，如精密测量、机器人导航、医学图像配准等领域。
+该实现特别适合于要求高精度、高可靠性的工程应用，如精密测量、机器人导航、医学图像配准等领域。通过现代化的项目架构，核心算法可以轻松集成到各种.NET应用程序中。
